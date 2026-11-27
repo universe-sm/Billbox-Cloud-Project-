@@ -30,7 +30,10 @@ const billSchema = new mongoose.Schema({
     },
     notes: {
         type: String
-    }
+    },
+    fileKey: { type: String },
+    fileName: { type: String },
+    verified: { type: Boolean, default: false },
 }, { timestamps: true });
 
 const Bill = mongoose.model("Bill", billSchema);

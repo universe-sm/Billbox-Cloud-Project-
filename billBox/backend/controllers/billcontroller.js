@@ -4,7 +4,10 @@ const Bill = require("../models/bills");
 // Add Bill
 const addBill = async (req, res) => {
     try {
-        const { vendor, invoiceNo, total, date, category, payMode, notes } = req.body;
+        const {
+            vendor, invoiceNo, total, date,
+            category, payMode, notes, fileKey, fileName
+        } = req.body;
 
         const bill = await Bill.create({
             user: req.user.id,
@@ -14,7 +17,9 @@ const addBill = async (req, res) => {
             date,
             category,
             payMode,
-            notes
+            notes,
+            fileKey,
+            fileName
         });
 
         res.status(201).json({

@@ -21,6 +21,7 @@ app.get("/", (req, res) => {
 });
 app.use("/users", userRoutes);
 app.use("/bills", billRoutes);
+app.use("/upload", require("./routes/upload"));
 // Start server
 app.listen(PORT, () => {
   console.log(`Server Listening at: http://localhost:${PORT}`);
