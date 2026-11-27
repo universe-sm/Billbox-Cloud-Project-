@@ -128,6 +128,40 @@ function MyBills() {
     0
   );
 
+  // Download bill attachment from AWS S3
+  async function handleDownload(billId) {
+    const token =
+      localStorage.getItem("token") ||
+      sessionStorage.getItem("token");
+
+    try {
+      setError("");
+
+      const response = await fetch(
+        `/api/upload/download/${billId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Download failed");
+      }
+
+      if (!data.url) {
+        throw new Error("Download URL was not received.");
+      }
+
+      window.open(data.url, "_blank", "noopener,noreferrer");
+    } catch (err) {
+      setError(err.message || "Could not download bill");
+    }
+  }
+
   // Delete bill from backend
   async function handleDelete(id) {
     const confirmed = window.confirm(
@@ -320,6 +354,16 @@ function MyBills() {
                     <td>{bill.payMode || "-"}</td>
 
                     <td>
+                      {bill.fileKey && (
+                        <button
+                          className="mb-icon"
+                          title="Download bill"
+                          onClick={() => handleDownload(bill._id)}
+                        >
+                          ⬇️
+                        </button>
+                      )}
+
                       <button
                         className="mb-icon"
                         title="Delete bill"
