@@ -1,9 +1,8 @@
-# Billbox-Cloud-Project-
 # BillBox – Smart Bill Storage & Expense Tracking
 
 BillBox is a cloud-based bill management and expense tracking application designed for small shop owners and local businesses. It helps users digitally store purchase bills, organise expenses, and monitor their spending through a centralised dashboard.
 
-Instead of managing physical receipts or scattered digital documents, users can upload bills, maintain their expense records, and access them whenever needed.
+Instead of managing physical receipts or scattered digital documents, users can upload bills, maintain expense records, and access them whenever needed.
 
 ## Features
 
@@ -31,7 +30,6 @@ Instead of managing physical receipts or scattered digital documents, users can 
 | Persistent Storage | Amazon EBS |
 | Web Server | Nginx |
 | Process Management | PM2 |
-| Monitoring | Amazon CloudWatch |
 | Access Management | AWS IAM |
 
 ## System Architecture
@@ -44,7 +42,6 @@ BillBox uses a React frontend connected to a Node.js and Express backend. MongoD
 - **AWS Lambda:** Performs file validation after an object is uploaded to S3.
 - **Amazon VPC:** Provides network isolation and controlled communication between cloud resources.
 - **AWS IAM:** Manages permissions for AWS services and resources.
-- **Amazon CloudWatch:** Helps monitor application-related AWS activity and logs.
 
 ## Bill Upload Workflow
 
@@ -90,7 +87,7 @@ BillBox/
 └── README.md
 ```
 
-*Note: Adjust the folder structure above to match the actual repository.*
+*Note: Adjust the folder structure to match the actual repository.*
 
 ## Getting Started
 
@@ -115,7 +112,7 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in the backend directory and configure the required environment variables:
+Create a `.env` file inside the backend directory:
 
 ```env
 PORT=5000
@@ -123,7 +120,9 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 ```
 
-Add the AWS configuration variables required by your backend implementation. Never commit real credentials or secret keys.
+Add any additional AWS configuration variables required by your implementation.
+
+**Important:** Never commit real credentials, secret keys, or `.env` files to GitHub.
 
 Start the backend:
 
