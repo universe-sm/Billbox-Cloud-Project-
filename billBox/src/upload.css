@@ -1,0 +1,193 @@
+.upload-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.up-note {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #9a9aa0;
+}
+
+.up-title {
+  margin: 6px 0;
+  font-size: 32px;
+}
+
+.up-columns {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.up-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.up-card {
+  padding: 18px;
+  background: #151517;
+  border: 1px solid #26262a;
+  border-radius: 12px;
+}
+
+/* ---------- drop box ---------- */
+.drop-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  border: 2px dashed #e0a3d4;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.drop-box h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.up-cloud {
+  font-size: 30px;
+}
+
+.success {
+  margin: 0 0 4px;
+  color: #6ee7a0;
+  font-size: 14px;
+}
+
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #26262a;
+  font-size: 13px;
+}
+
+/* ---------- form ---------- */
+.up-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.form-top h2 {
+  margin: 0;
+}
+
+.small-btn {
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid #26262a;
+  border-radius: 6px;
+  color: #9a9aa0;
+  cursor: pointer;
+}
+
+.total-box {
+  margin: 8px 0;
+  padding: 14px;
+  background: #0b0b0c;
+  border: 1px solid #26262a;
+  border-radius: 10px;
+}
+
+.total-number {
+  margin: 4px 0 0;
+  font-size: 36px;
+}
+
+.up-form label {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #9a9aa0;
+}
+
+.up-form input,
+.up-form select,
+.up-form textarea {
+  width: 100%;
+  padding: 10px;
+  background: #0b0b0c;
+  border: 1px solid #26262a;
+  border-radius: 8px;
+  color: #f5f5f5;
+  font-family: inherit;
+}
+
+.two-cols {
+  display: flex;
+  gap: 10px;
+}
+
+.two-cols div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pay-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pay {
+  padding: 8px 12px;
+  background: #0b0b0c;
+  border: 1px solid #26262a;
+  border-radius: 6px;
+  color: #9a9aa0;
+  cursor: pointer;
+}
+
+.pay.active {
+  background: #e0a3d4;
+  color: #111;
+  font-weight: 600;
+}
+
+.error-text {
+  margin: 4px 0;
+  color: #f87171;
+  font-size: 13px;
+}
+
+.save-btn {
+  margin-top: 10px;
+  padding: 14px;
+  background: #e0a3d4;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #26262a;
+  border-radius: 8px;
+  color: #9a9aa0;
+  cursor: pointer;
+}
