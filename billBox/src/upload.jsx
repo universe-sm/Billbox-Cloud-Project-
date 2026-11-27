@@ -26,6 +26,7 @@ const emptyForm = {
 
 function Upload() {
   const [form, setForm] = useState(emptyForm);
+  const [file, setFile] = useState(null);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -34,6 +35,34 @@ function Upload() {
     setForm({ ...form, [e.target.name]: e.target.value });
     setSaved(false);
     setError("");
+  }
+
+  function handleFileChange(e) {
+    const selected = e.target.files[0];
+
+    if (!selected) return;
+
+    const allowed = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+    ];
+
+    if (!allowed.includes(selected.type)) {
+      setError("Only PDF, JPG or PNG files are allowed.");
+      e.target.value = "";
+      return;
+    }
+
+    if (selected.size > 10 * 1024 * 1024) {
+      setError("File size must be less than 10 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setFile(selected);
+    setError("");
+    setSaved(false);
   }
 
   async function handleSave(e) {
@@ -63,6 +92,46 @@ function Upload() {
     setSaved(false);
 
     try {
+      let fileKey = "";
+      let fileName = "";
+
+      // Upload file directly to S3 if selected
+      if (file) {
+        const urlResponse = await fetch("/api/upload/url", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            fileName: file.name,
+            fileType: file.type,
+          }),
+        });
+
+        const urlData = await urlResponse.json();
+
+        if (!urlResponse.ok) {
+          throw new Error(urlData.message || "Could not get upload URL");
+        }
+
+        const uploadResponse = await fetch(urlData.uploadUrl, {
+          method: "PUT",
+          headers: {
+            "Content-Type": file.type,
+          },
+          body: file,
+        });
+
+        if (!uploadResponse.ok) {
+          throw new Error("File upload to S3 failed");
+        }
+
+        fileKey = urlData.key;
+        fileName = file.name;
+      }
+
+      // Save bill details and S3 reference in MongoDB
       const response = await fetch("/api/bills", {
         method: "POST",
         headers: {
@@ -72,6 +141,8 @@ function Upload() {
         body: JSON.stringify({
           ...form,
           total: Number(form.total),
+          fileKey,
+          fileName,
         }),
       });
 
@@ -83,6 +154,7 @@ function Upload() {
 
       setSaved(true);
       setForm(emptyForm);
+      setFile(null);
 
     } catch (err) {
       setError(err.message || "Something went wrong");
@@ -93,6 +165,7 @@ function Upload() {
 
   function handleReset() {
     setForm(emptyForm);
+    setFile(null);
     setError("");
     setSaved(false);
   }
@@ -111,8 +184,6 @@ function Upload() {
       </div>
 
       <div className="up-columns">
-
-        {/* LEFT: Information panel */}
         <div className="up-left">
           <div className="up-card">
             <div className="up-cloud">🧾</div>
@@ -133,9 +204,7 @@ function Upload() {
           </div>
         </div>
 
-        {/* RIGHT: Bill details form */}
         <form className="up-card up-form" onSubmit={handleSave}>
-
           <div className="form-top">
             <div>
               <h2>Bill Details</h2>
@@ -207,22 +276,17 @@ function Upload() {
             onChange={handleChange}
           >
             {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
+              <option key={c} value={c}>{c}</option>
             ))}
           </select>
 
           <label>Payment Mode</label>
-
           <div className="pay-row">
             {payModes.map((mode) => (
               <button
                 key={mode}
                 type="button"
-                className={
-                  form.payMode === mode ? "pay active" : "pay"
-                }
+                className={form.payMode === mode ? "pay active" : "pay"}
                 onClick={() => {
                   setForm({ ...form, payMode: mode });
                   setSaved(false);
@@ -241,9 +305,20 @@ function Upload() {
             onChange={handleChange}
           />
 
-          {error && (
-            <p className="error-text">{error}</p>
+          <label>Attach Bill (Optional)</label>
+          <input
+            type="file"
+            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+            onChange={handleFileChange}
+          />
+
+          {file && (
+            <p className="up-note">
+              Selected: {file.name}
+            </p>
           )}
+
+          {error && <p className="error-text">{error}</p>}
 
           {saved && (
             <p className="success">
@@ -266,7 +341,6 @@ function Upload() {
           >
             Cancel
           </button>
-
         </form>
       </div>
     </div>
