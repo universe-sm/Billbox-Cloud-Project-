@@ -14,9 +14,9 @@ function FeatureCard({ icon, title, text }) {
 }
 
 const features = [
-  { icon: "🛡️", title: "100% Encrypted", text: "GST Safe & tamper-proof vaults" },
-  { icon: "🏪", title: "For Vyapaaris", text: "Built for Kiranas & Retail MSMEs" },
-  { icon: "🧾", title: "One-Click Sync", text: "Easy Tally & Excel Export" },
+  { icon: "", title: "100% Encrypted", text: "GST Safe & tamper-proof vaults" },
+  { icon: "", title: "For Vyapaaris", text: "Built for Kiranas & Retail MSMEs" },
+  { icon: "", title: "One-Click Sync", text: "Easy Tally & Excel Export" },
 ];
 
 function Login() {
@@ -129,7 +129,7 @@ function Login() {
               <label>Shop Name</label>
             </div>
             <div className="input-box">
-              <span>🏪</span>
+              <span></span>
               <input
                 type="text"
                 placeholder="e.g. Sharma General Store"
@@ -146,7 +146,7 @@ function Login() {
         </div>
 
         <div className="input-box">
-          <span>🏪</span>
+          <span></span>
           <input
             type="email"
             placeholder="store@vyapaar.in"
@@ -161,7 +161,7 @@ function Login() {
         </div>
 
         <div className="input-box">
-          <span>🔒</span>
+          <span></span>
           <input
             type={showPassword ? "text" : "password"}
             placeholder="Enter password"
@@ -174,7 +174,7 @@ function Login() {
             className="eye"
             onClick={() => setShowPassword(!showPassword)}
           >
-            {showPassword ? "🙈" : "👁️"}
+            {showPassword ? "" : ""}
           </button>
         </div>
 
@@ -228,7 +228,7 @@ function Login() {
 
       <div className="footer">
         <p>Need help? Call Toll-Free: <b>1800-BILL-BOX</b></p>
-        <p className="footer-small">v4.2 PROD-IN • 🔒 Server Online</p>
+        <p className="footer-small">v4.2 PROD-IN •  Server Online</p>
       </div>
     </div>
   );
